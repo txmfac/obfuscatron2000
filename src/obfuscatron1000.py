@@ -17,6 +17,9 @@ def obsucatron1000(file):
             
     
     obfuscated_file = ast.unparse(parsed_file)
+    with open("output.py", "wx") as o:
+        o.write(obfuscated_file)
+        
 
 def change_var(function, var_names):
     for sub_node in ast.walk(function):
