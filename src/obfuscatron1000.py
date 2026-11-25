@@ -4,7 +4,9 @@ import string
 
 def generate_random_var(length):
     alphabet = string.digits + string.ascii_letters
-    return "".join(secrets.choice(alphabet) for _ in range(length))
+    random_var = "".join(secrets.choice(string.ascii_letters))
+    random_var += "".join(secrets.choice(alphabet) for _ in range(length - 1))
+    return random_var
 
 def obsucatron1000(file):
     parsed_file = ast.parse(file.read())
@@ -17,7 +19,7 @@ def obsucatron1000(file):
             
     
     obfuscated_file = ast.unparse(parsed_file)
-    with open("output.py", "wx") as o:
+    with open("output.py", "w") as o:
         o.write(obfuscated_file)
         
 
@@ -36,7 +38,7 @@ def get_var_function(function):
             for target in sub_node.targets:
                 if isinstance(target, ast.Name):
                     print(target.id)
-                    var_names[target.id] = generate_random_var(7)
+                    var_names[target.id] = generate_random_var(10)
     change_var(function, var_names)
     print(var_names)
     return var_names
