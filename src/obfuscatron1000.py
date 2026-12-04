@@ -1,14 +1,7 @@
 import ast 
-import secrets
-import string
+import tools
 
-def generate_random_var(length):
-    alphabet = string.digits + string.ascii_letters
-    random_var = "".join(secrets.choice(string.ascii_letters))
-    random_var += "".join(secrets.choice(alphabet) for _ in range(length - 1))
-    return random_var
-
-def obsucatron1000(file):
+def process_file(file):
     parsed_file = ast.parse(file.read())
     print(f"Parsed file type: {type(parsed_file).__name__}")
 
@@ -38,11 +31,7 @@ def get_var_function(function):
             for target in sub_node.targets:
                 if isinstance(target, ast.Name):
                     print(target.id)
-                    var_names[target.id] = generate_random_var(10)
+                    var_names[target.id] = tools.generate_random_var(10)
     change_var(function, var_names)
     print(var_names)
     return var_names
-
-
-with open("test.py", "r") as f:
-    obsucatron1000(f)

@@ -1,5 +1,11 @@
+import sys
+import obfuscatron1000
 
 def main():
-    return
+    for arg in sys.argv[1:]:
+        if arg.endswith(".py"):
+           with open(arg, "r") as f:
+               obfuscatron1000.process_file(f)
 
-main()
+if __name__ == "__main__":
+    main()
