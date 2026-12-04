@@ -1,5 +1,5 @@
-import ast 
-import tools
+import ast
+from . import tools
 
 def rename_functions(parsed_file):
     func_names = {}
@@ -26,10 +26,8 @@ def process_file(file):
             
     
     obfuscated_file = ast.unparse(parsed_file)
-    with open("output.py", "w") as o:
-        o.write(obfuscated_file)
-        
-
+    tools.save_files(obfuscated_file)
+    
 def change_var(function, var_names):
     for sub_node in ast.walk(function):
         if isinstance(sub_node, ast.Name):
