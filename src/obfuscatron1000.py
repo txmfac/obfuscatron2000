@@ -21,7 +21,7 @@ def process_file(file):
                 node.name = func_names[node.name]
             print(f"Function name: {node.name}")
             get_var_function(node)
-        elif isinstance(node, ast.Call) and node.func.id in func_names:
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in func_names:
             node.func.id = func_names[node.func.id]
             
     
