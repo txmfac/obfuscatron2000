@@ -1,14 +1,28 @@
 import ast 
 import tools
 
+def rename_functions(parsed_file):
+    func_names = {}
+    for node in ast.walk(parsed_file):
+        if (isinstance(node, ast.FunctionDef)):
+            print("Function name" + node.name)
+            func_names[node.name] = tools.generate_random_var(16)
+    return func_names
+
 def process_file(file):
     parsed_file = ast.parse(file.read())
+    func_names = rename_functions(parsed_file)
+    print(func_names)
     print(f"Parsed file type: {type(parsed_file).__name__}")
 
     for node in ast.walk(parsed_file):
         if isinstance(node, ast.FunctionDef):
+            if node.name in func_names:
+                node.name = func_names[node.name]
             print(f"Function name: {node.name}")
             get_var_function(node)
+        elif isinstance(node, ast.Call) and node.func.id in func_names:
+            node.func.id = func_names[node.func.id]
             
     
     obfuscated_file = ast.unparse(parsed_file)
