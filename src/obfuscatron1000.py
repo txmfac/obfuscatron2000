@@ -33,11 +33,16 @@ def change_var(function, var_names):
         if isinstance(sub_node, ast.Name):
             if sub_node.id in var_names:
                 sub_node.id = var_names[sub_node.id]
+        elif isinstance(sub_node, ast.arg):
+            if sub_node.arg in var_names:
+                sub_node.arg = var_names[sub_node.arg]
     return sub_node
 
 def get_var_function(function):
     var_names = {}
 
+    for arg_node in function.args.args:
+        var_names[arg_node.arg] = tools.generate_random_var(6)
     for sub_node in ast.walk(function):
         if isinstance(sub_node, ast.Assign):
             for target in sub_node.targets:
