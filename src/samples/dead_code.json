@@ -1,0 +1,40 @@
+{
+    "samples": [
+        {
+            "id": "unused_assignment",
+            "description": "A local variable is assigned but never read.",
+            "code": "def calculate():\n    result = 42\n    unused = 'temporary'\n    return result\n",
+            "dead_code": ["unused = 'temporary'"]
+        },
+        {
+            "id": "unreachable_after_return",
+            "description": "Statements after an unconditional return cannot execute.",
+            "code": "def get_value():\n    return 7\n    print('unreachable')\n",
+            "dead_code": ["print('unreachable')"]
+        },
+        {
+            "id": "constant_false_branch",
+            "description": "The body of a branch with a constant-false condition cannot execute.",
+            "code": "def greet():\n    if False:\n        print('never shown')\n    return 'hello'\n",
+            "dead_code": ["print('never shown')"]
+        },
+        {
+            "id": "overwritten_before_read",
+            "description": "The first assignment is overwritten before its value is read.",
+            "code": "def get_count():\n    count = 1\n    count = 2\n    return count\n",
+            "dead_code": ["count = 1"]
+        },
+        {
+            "id": "unused_function",
+            "description": "A function definition is never called or referenced.",
+            "code": "def helper():\n    return 'unused'\n\ndef main():\n    return 0\n",
+            "dead_code": ["def helper():\n    return 'unused'"]
+        },
+        {
+            "id": "unreachable_after_break",
+            "description": "Statements after an unconditional break in a loop cannot execute.",
+            "code": "def first_item(items):\n    for item in items:\n        break\n        print(item)\n    return None\n",
+            "dead_code": ["print(item)"]
+        }
+    ]
+}
