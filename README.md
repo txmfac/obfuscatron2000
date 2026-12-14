@@ -1,16 +1,17 @@
 # obfuscatron2000
 
-An experimental Python obfuscation tool based on the abstract syntax tree (`ast`).
-It renames functions and local variables assigned inside functions with random identifiers.
+An experimental Python source obfuscation tool based on the abstract syntax tree
+(`ast`). It renames function definitions, function parameters, and assigned
+local variables, then regenerates the source with `ast.unparse`.
 
 ## How It Works
 
-1. The program reads each `.py` file passed as a command-line argument.
+1. The program reads one Python source file passed as a positional argument.
 2. The source code is parsed with `ast.parse`.
-3. Function names are replaced with random identifiers.
-4. Local variables assigned in functions are replaced with random identifiers.
-5. Function calls are updated when they reference a renamed function.
-6. The result is regenerated with `ast.unparse` and written to `output/output.py`.
+3. Function names and calls to those functions are renamed.
+4. Function parameters and assigned local names are renamed.
+5. Module, class, and function docstrings are removed.
+6. The result is regenerated with `ast.unparse` and written below `output/`.
 
 Identifiers are generated randomly using the `secrets` module.
 
@@ -21,25 +22,27 @@ Identifiers are generated randomly using the `secrets` module.
 
 ## Usage
 
-Run the tool from the project root:
+Run the tool from the project root and provide an output filename:
 
 ```bash
-python3 main.py src/test.py
+python3 main.py src/test.py -o output.py
 ```
 
-The generated file is always written to:
+The output filename is resolved inside the project's `output/` directory:
 
 ```text
 output/output.py
 ```
 
-You can pass multiple files in one command:
+For example, `-o result.py` creates `output/result.py`. The `-o/--output`
+argument is currently required; running the script without it raises an error.
 
 ```bash
-python3 main.py src/first.py src/second.py
+python3 main.py src/test.py --output result.py
 ```
 
-Only arguments ending in `.py` are processed.
+The positional argument can name any readable file, although it is intended to
+be Python source. Pass only one input filename at a time.
 
 ## Example
 
@@ -55,28 +58,22 @@ def calculer_moyenne(a, b, c):
 An execution can produce an equivalent variant like this:
 
 ```python
-def HCuPhmJyeGbOOzxk(a, b, c):
-    IhGDsuod6G = a + b + c
-    r8fXibIkzE = IhGDsuod6G / 3
-    return r8fXibIkzE
+def u4do6(oD6dLRIlly, g6Lfb, gc38):
+    lKny = oD6dLRIlly + g6Lfb + gc38
+    HLih1HzjU = lKny / 3
+    return HLih1HzjU
 ```
 
 Random names change on every run.
 
-## Project Structure
-
-- `main.py`: command-line entry point at the project root
-- `src/__init__.py`: marks `src` as a Python package
-- `src/obfuscatron1000.py`: AST parsing and transformation
-- `src/tools.py`: random identifier generation and output writing
-- `src/test.py`: example Python input
-- `output/output.py`: generated obfuscated output
-
 ## Current Limitations
 
-- The output is always named `output/output.py` and overwrites an existing file.
-- Processing multiple input files produces one shared output file, which is overwritten by each file.
-- Obfuscation only handles function definitions, function calls, and assigned local variables.
-- Name collisions, attributes, dictionary keys, imports, and similar constructs are not fully handled.
+- The output option is required and only one input file is supported.
+- An existing output file is overwritten.
+- Global variables are not renamed; the declared global name also remains part
+  of the AST.
+- Obfuscation does not consistently handle attributes, dictionary keys,
+  imports, nested scopes, or name collisions.
+- Renaming parameters and locals can break code that relies on `globals()`,
+  `locals()`, introspection, or dynamic names.
 - No syntax or behavior validation is performed after transformation.
-- This project is primarily experimental and is not a complete or secure Python obfuscation solution.
